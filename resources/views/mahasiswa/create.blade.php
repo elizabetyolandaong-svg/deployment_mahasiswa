@@ -1,4 +1,4 @@
-```php
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,22 +9,25 @@
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-primary shadow">
+<nav class="navbar navbar-dark bg-primary shadow-sm">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="/">
-            Sistem Informasi Mahasiswa, Created By Elizabet 251011701241
+        <a class="navbar-brand fw-bold" href="{{ route('mahasiswa.index') }}">
+            Sistem Informasi Mahasiswa
         </a>
+        <span class="navbar-text text-white small">
+            Elizabet | 251011701241
+        </span>
     </div>
 </nav>
 
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-7">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body p-4">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-4 p-md-5">
 
                     <h3 class="fw-bold mb-2">Tambah Data Mahasiswa</h3>
-                    <p class="text-muted mb-4">Silakan isi formulir berikut.</p>
+                    <p class="text-muted mb-4">Lengkapi formulir berikut untuk menambahkan data mahasiswa.</p>
 
                     @if ($errors->any())
                         <div class="alert alert-danger">
@@ -40,54 +43,30 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label class="form-label">NIM</label>
-                            <input
-                                type="text"
-                                name="nim"
-                                class="form-control"
-                                value="{{ old('nim') }}"
-                                required
-                            >
+                            <label class="form-label fw-semibold">NIM</label>
+                            <input type="text" name="nim" class="form-control" value="{{ old('nim') }}" placeholder="Masukkan NIM" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Nama Mahasiswa</label>
-                            <input
-                                type="text"
-                                name="nama"
-                                class="form-control"
-                                value="{{ old('nama') }}"
-                                required
-                            >
+                            <label class="form-label fw-semibold">Nama Mahasiswa</label>
+                            <input type="text" name="nama" class="form-control" value="{{ old('nama') }}" placeholder="Masukkan nama lengkap" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Program Studi</label>
-                            <input
-                                type="text"
-                                name="prodi"
-                                class="form-control"
-                                value="{{ old('prodi') }}"
-                                required
-                            >
+                            <label class="form-label fw-semibold">Program Studi</label>
+                            <input type="text" name="prodi" class="form-control" value="{{ old('prodi') }}" placeholder="Masukkan program studi" required>
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label">Email</label>
-                            <input
-                                type="email"
-                                name="email"
-                                class="form-control"
-                                value="{{ old('email') }}"
-                            >
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="Masukkan alamat email">
                         </div>
 
                         <div class="d-flex justify-content-between">
-                            <a href="{{ route('mahasiswa.index') }}" class="btn btn-secondary">
+                            <a href="{{ route('mahasiswa.index') }}" class="btn btn-outline-secondary">
                                 Kembali
                             </a>
-
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary px-4">
                                 Simpan Data
                             </button>
                         </div>
@@ -101,4 +80,3 @@
 
 </body>
 </html>
-```
