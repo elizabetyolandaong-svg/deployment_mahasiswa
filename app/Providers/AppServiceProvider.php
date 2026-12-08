@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Di Wasmer, buat tabel otomatis pada kunjungan pertama.
+        if (env('DB_NAME') && ! $this->app->runningInConsole() && ! Schema::hasTable('mahasiswaeliza')) {
+            Artisan::call('migrate', ['--force' => true]);
+        }
     }
 }

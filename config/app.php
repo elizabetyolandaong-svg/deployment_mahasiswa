@@ -97,7 +97,8 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
-    'key' => env('APP_KEY'),
+    // Di Wasmer (DB_NAME tersedia), kunci diturunkan dari password database jika APP_KEY kosong.
+    'key' => env('APP_KEY') ?: (env('DB_NAME') ? 'base64:'.base64_encode(hash_hmac('sha256', 'app-key', (string) env('DB_PASSWORD'), true)) : null),
 
     'previous_keys' => [
         ...array_filter(
